@@ -1,0 +1,58 @@
+---
+import { withBase } from '../lib/paths';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  difficulty: number;
+  icon: string;
+  href: string;
+  exerciseHref: string;
+  index: number;
+}
+
+const { id, title, description, difficulty, icon, href, exerciseHref, index } = Astro.props;
+const stars = '⭐'.repeat(difficulty);
+---
+
+<article class="group h-full bg-bg-card border border-primary-light/10 rounded-xl p-5 hover:bg-bg-card-hover hover:border-accent/30 transition-all hover:shadow-lg hover:shadow-accent/5">
+  <div class="flex flex-col h-full">
+    <div class="flex items-start justify-between mb-3">
+      <span class="text-3xl">{icon}</span>
+      <span class="text-xs text-text-muted bg-primary/50 px-2 py-1 rounded-full">
+        Lektion {index + 1}
+      </span>
+    </div>
+
+    <h3 class="text-lg font-semibold text-text group-hover:text-accent transition mb-2">
+      {title}
+    </h3>
+
+    <p class="text-sm text-text-muted mb-4 flex-1">{description}</p>
+
+    <div class="flex items-center justify-between mb-3">
+      <span class="text-xs" title={`Schwierigkeit: ${difficulty}/3`}>{stars}</span>
+      <span class="text-[11px] text-text-muted">Schwierigkeit {difficulty}/3</span>
+    </div>
+
+    <div data-topic-progress={id} class="h-1 bg-primary/30 rounded-full overflow-hidden mb-4" aria-label="Fortschritt 0%">
+      <div data-topic-progress-fill class="h-full bg-accent/60 rounded-full transition-all" style="width: 0%"></div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <a
+        href={withBase(href)}
+        class="text-center text-sm bg-accent/15 text-accent font-medium px-3 py-2 rounded-lg hover:bg-accent/25 transition"
+      >
+        Lektion
+      </a>
+      <a
+        href={withBase(exerciseHref)}
+        class="text-center text-sm bg-primary/45 text-text-muted font-medium px-3 py-2 rounded-lg hover:text-text hover:bg-primary/60 transition"
+      >
+        Übung
+      </a>
+    </div>
+  </div>
+</article>

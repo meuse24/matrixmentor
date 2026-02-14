@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Formula from '../../components/Formula.astro';
+import MatrixGrid from '../../components/MatrixGrid';
+import StepByStep from '../../components/StepByStep';
+import { withBase } from '../../lib/paths';
+---
+
+<Layout title="Determinanten">
+  <nav class="text-sm text-text-muted mb-6">
+    <a href={withBase('/')} class="hover:text-text transition">Themen</a> / <span class="text-text">Determinanten</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-accent mb-2">📊 Determinanten</h1>
+  <p class="text-text-muted mb-8">Determinanten von 2×2- und 3×3-Matrizen berechnen.</p>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Was sagt die Determinante aus?</h2>
+    <p class="text-text-muted">
+      Die Determinante ist eine Zahl, die einer quadratischen Matrix zugeordnet wird. Geometrisch beschreibt sie den Flächeninhalt (2D) oder das Volumen (3D) des aufgespannten Parallelogramms/Parallelepipeds.
+      Ist die Determinante Null, hat die Matrix <strong class="text-text">keine Inverse</strong> — die Vektoren sind linear abhängig.
+    </p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-4">2×2 Determinante</h2>
+    <Formula display math="\\det \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = a \\cdot d - b \\cdot c" />
+    <p class="text-text-muted text-center mt-2 text-sm">
+      <strong class="text-accent">Hauptdiagonale minus Nebendiagonale</strong>
+    </p>
+    <div class="flex justify-center my-4">
+      <MatrixGrid client:load matrix={[[3, 2], [1, 4]]} label="det = 3·4 - 2·1 = 10" highlight={[[0,0],[1,1]]} />
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <StepByStep
+      client:load
+      title="Beispiel: 2×2 Determinante"
+      steps={[
+        {
+          title: "Matrix gegeben",
+          math: "A = \\begin{pmatrix} 5 & -3 \\\\ 2 & 7 \\end{pmatrix}",
+          explanation: "Wir berechnen det(A)."
+        },
+        {
+          title: "Formel anwenden",
+          math: "\\det(A) = 5 \\cdot 7 - (-3) \\cdot 2",
+          explanation: "Hauptdiagonale minus Nebendiagonale."
+        },
+        {
+          title: "Ausrechnen",
+          math: "= 35 - (-6) = 35 + 6 = 41",
+          explanation: "Achtung: Minus mal Minus ergibt Plus!"
+        }
+      ]}
+    />
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-4">3×3 Determinante (Regel von Sarrus)</h2>
+    <Formula display math="\\det(A) = aei + bfg + cdh - ceg - bdi - afh" />
+    <p class="text-text-muted text-sm mb-4 text-center">
+      mit <Formula math="A = \\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix}" />
+    </p>
+    <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10">
+      <p class="text-sm text-accent font-semibold mb-2">Sarrus-Schema:</p>
+      <p class="text-sm text-text-muted">
+        Schreibe die ersten zwei Spalten nochmal rechts daneben. Dann:
+        Produkte der drei Diagonalen ↘ addieren, Produkte der drei Diagonalen ↗ subtrahieren.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <StepByStep
+      client:load
+      title="Beispiel: 3×3 Determinante (Sarrus)"
+      steps={[
+        {
+          title: "Matrix gegeben",
+          math: "A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 0 \\end{pmatrix}",
+          explanation: "Wir berechnen die Determinante mit Sarrus."
+        },
+        {
+          title: "Positive Diagonalen (↘)",
+          math: "1 \\cdot 5 \\cdot 0 + 2 \\cdot 6 \\cdot 7 + 3 \\cdot 4 \\cdot 8 = 0 + 84 + 96 = 180",
+          explanation: "Drei Hauptdiagonalen: a·e·i, b·f·g, c·d·h."
+        },
+        {
+          title: "Negative Diagonalen (↗)",
+          math: "3 \\cdot 5 \\cdot 7 + 2 \\cdot 4 \\cdot 0 + 1 \\cdot 6 \\cdot 8 = 105 + 0 + 48 = 153",
+          explanation: "Drei Nebendiagonalen: c·e·g, b·d·i, a·f·h."
+        },
+        {
+          title: "Ergebnis",
+          math: "\\det(A) = 180 - 153 = 27",
+          explanation: "Positive minus negative Diagonalen."
+        }
+      ]}
+    />
+  </section>
+
+  <div class="text-center">
+    <a href={withBase('/ueben/determinante')} class="inline-block bg-accent text-primary-dark px-8 py-3 rounded-xl font-bold text-lg hover:bg-accent/90 transition">
+      Jetzt üben →
+    </a>
+    <div class="mt-4">
+      <a href={withBase('/lektion/inverse')} class="text-text-muted hover:text-text transition text-sm">Nächste Lektion: Inverse Matrix →</a>
+    </div>
+  </div>
+</Layout>

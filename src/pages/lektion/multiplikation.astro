@@ -1,0 +1,108 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Formula from '../../components/Formula.astro';
+import MatrixGrid from '../../components/MatrixGrid';
+import StepByStep from '../../components/StepByStep';
+import { withBase } from '../../lib/paths';
+---
+
+<Layout title="Matrixmultiplikation">
+  <nav class="text-sm text-text-muted mb-6">
+    <a href={withBase('/')} class="hover:text-text transition">Themen</a> / <span class="text-text">Matrixmultiplikation</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-accent mb-2">🔢 Matrixmultiplikation</h1>
+  <p class="text-text-muted mb-8">Zwei Matrizen miteinander multiplizieren — Zeile mal Spalte.</p>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Alltagsbeispiel</h2>
+    <p class="text-text-muted">
+      Eine Fabrik produziert Produkte aus Rohstoffen. Matrix A zeigt, wie viele Rohstoffe pro Produkt nötig sind.
+      Matrix B zeigt die Rohstoffpreise. Die Matrixmultiplikation A · B liefert direkt die Produktionskosten pro Produkt.
+    </p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-4">Visuell: Zeile × Spalte</h2>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <MatrixGrid client:load matrix={[[1, 2], [3, 4]]} label="A" highlight={[[0,0],[0,1]]} />
+      <span class="text-2xl text-accent font-bold">·</span>
+      <MatrixGrid client:load matrix={[[5, 6], [7, 8]]} label="B" highlight={[[0,0],[1,0]]} />
+      <span class="text-2xl text-accent font-bold">=</span>
+      <MatrixGrid client:load matrix={[[19, 22], [43, 50]]} label="A · B" highlight={[[0,0]]} />
+    </div>
+    <p class="text-center text-sm text-text-muted mt-3">
+      Element <Formula math="c_{11}" />: <strong class="text-accent">Zeile 1 von A</strong> · <strong class="text-accent">Spalte 1 von B</strong> = 1·5 + 2·7 = 19
+    </p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Formale Definition</h2>
+    <Formula display math="(A \\cdot B)_{ij} = \\sum_{k=1}^{n} a_{ik} \\cdot b_{kj}" />
+    <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10 mt-4">
+      <p class="text-sm text-accent font-semibold mb-1">⚠️ Voraussetzung:</p>
+      <p class="text-sm text-text-muted">
+        <Formula math="A" /> muss so viele <strong class="text-text">Spalten</strong> haben wie <Formula math="B" /> <strong class="text-text">Zeilen</strong> hat!
+        Für <Formula math="A \\in \\mathbb{R}^{m \\times n}" /> und <Formula math="B \\in \\mathbb{R}^{n \\times p}" /> ist <Formula math="A \\cdot B \\in \\mathbb{R}^{m \\times p}" />.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <StepByStep
+      client:load
+      title="Beispiel: 2×2 · 2×2"
+      steps={[
+        {
+          title: "Aufgabe",
+          math: "\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix} \\cdot \\begin{pmatrix} 4 & -1 \\\\ 2 & 5 \\end{pmatrix}",
+          explanation: "Beide sind 2×2, das Ergebnis ist auch 2×2."
+        },
+        {
+          title: "Element c₁₁ (Zeile 1 · Spalte 1)",
+          math: "c_{11} = 2 \\cdot 4 + 1 \\cdot 2 = 8 + 2 = 10",
+          explanation: "Zeile 1 von A: (2, 1) • Spalte 1 von B: (4, 2)."
+        },
+        {
+          title: "Element c₁₂ (Zeile 1 · Spalte 2)",
+          math: "c_{12} = 2 \\cdot (-1) + 1 \\cdot 5 = -2 + 5 = 3",
+          explanation: "Zeile 1 von A • Spalte 2 von B."
+        },
+        {
+          title: "Element c₂₁ (Zeile 2 · Spalte 1)",
+          math: "c_{21} = 0 \\cdot 4 + 3 \\cdot 2 = 0 + 6 = 6",
+          explanation: "Zeile 2 von A • Spalte 1 von B."
+        },
+        {
+          title: "Element c₂₂ (Zeile 2 · Spalte 2)",
+          math: "c_{22} = 0 \\cdot (-1) + 3 \\cdot 5 = 0 + 15 = 15",
+          explanation: "Zeile 2 von A • Spalte 2 von B."
+        },
+        {
+          title: "Ergebnis",
+          math: "\\begin{pmatrix} 10 & 3 \\\\ 6 & 15 \\end{pmatrix}",
+          explanation: "Alle vier Elemente zusammengesetzt."
+        }
+      ]}
+    />
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Wichtige Eigenschaft</h2>
+    <div class="bg-bg-card rounded-xl p-4 border border-error/30">
+      <p class="text-sm text-error font-semibold mb-1">🚫 Nicht kommutativ!</p>
+      <p class="text-sm text-text-muted">
+        Im Allgemeinen gilt <Formula math="A \\cdot B \\neq B \\cdot A" />. Die Reihenfolge ist wichtig!
+      </p>
+    </div>
+  </section>
+
+  <div class="text-center">
+    <a href={withBase('/ueben/multiplikation')} class="inline-block bg-accent text-primary-dark px-8 py-3 rounded-xl font-bold text-lg hover:bg-accent/90 transition">
+      Jetzt üben →
+    </a>
+    <div class="mt-4">
+      <a href={withBase('/lektion/determinante')} class="text-text-muted hover:text-text transition text-sm">Nächste Lektion: Determinanten →</a>
+    </div>
+  </div>
+</Layout>

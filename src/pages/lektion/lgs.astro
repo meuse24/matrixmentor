@@ -1,0 +1,116 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Formula from '../../components/Formula.astro';
+import StepByStep from '../../components/StepByStep';
+import { withBase } from '../../lib/paths';
+---
+
+<Layout title="Lineare Gleichungssysteme">
+  <nav class="text-sm text-text-muted mb-6">
+    <a href={withBase('/')} class="hover:text-text transition">Themen</a> / <span class="text-text">Lineare Gleichungssysteme</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-accent mb-2">⚙️ Lineare Gleichungssysteme</h1>
+  <p class="text-text-muted mb-8">LGS mit dem Gauß-Algorithmus lösen.</p>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Alltagsbeispiel</h2>
+    <p class="text-text-muted">
+      3 Äpfel und 2 Birnen kosten 8 €. 1 Apfel und 4 Birnen kosten 9 €. Wie viel kostet ein Apfel, wie viel eine Birne?
+      Das ist ein lineares Gleichungssystem — und mit Matrizen können wir es systematisch lösen.
+    </p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Matrixdarstellung eines LGS</h2>
+    <p class="text-text-muted mb-4">
+      Jedes LGS <Formula math="Ax = b" /> lässt sich als erweiterte Koeffizientenmatrix schreiben:
+    </p>
+    <Formula display math="\\begin{cases} 3x_1 + 2x_2 = 8 \\\\ x_1 + 4x_2 = 9 \\end{cases} \\quad\\Rightarrow\\quad \\left(\\begin{array}{cc|c} 3 & 2 & 8 \\\\ 1 & 4 & 9 \\end{array}\\right)" />
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Der Gauß-Algorithmus</h2>
+    <p class="text-text-muted mb-4">
+      Ziel: Die erweiterte Matrix durch elementare Zeilenoperationen in <strong class="text-accent">Zeilenstufenform</strong> bringen.
+    </p>
+    <div class="space-y-3 mb-4">
+      <div class="bg-bg-card rounded-lg p-3 border border-primary-light/10">
+        <p class="text-sm"><strong class="text-accent">Erlaubte Operationen:</strong></p>
+        <ul class="text-sm text-text-muted mt-1 space-y-1 list-disc list-inside">
+          <li>Zwei Zeilen vertauschen</li>
+          <li>Eine Zeile mit einer Zahl ≠ 0 multiplizieren</li>
+          <li>Ein Vielfaches einer Zeile zu einer anderen addieren</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <StepByStep
+      client:load
+      title="Beispiel: LGS mit Gauß lösen"
+      steps={[
+        {
+          title: "Erweiterte Matrix aufstellen",
+          math: "\\left(\\begin{array}{cc|c} 3 & 2 & 8 \\\\ 1 & 4 & 9 \\end{array}\\right)",
+          explanation: "Koeffizienten und rechte Seite in eine Matrix schreiben."
+        },
+        {
+          title: "Zeilen tauschen (Pivot)",
+          math: "\\left(\\begin{array}{cc|c} 1 & 4 & 9 \\\\ 3 & 2 & 8 \\end{array}\\right)",
+          explanation: "Zeile mit führender 1 nach oben bringen."
+        },
+        {
+          title: "Elimination: Z₂ = Z₂ - 3·Z₁",
+          math: "\\left(\\begin{array}{cc|c} 1 & 4 & 9 \\\\ 0 & -10 & -19 \\end{array}\\right)",
+          explanation: "3·(1,4,9) = (3,12,27). Dann (3,2,8) - (3,12,27) = (0,-10,-19)."
+        },
+        {
+          title: "Rücksubstitution: x₂",
+          math: "-10x_2 = -19 \\quad\\Rightarrow\\quad x_2 = 1{,}9",
+          explanation: "Aus der zweiten Zeile x₂ bestimmen."
+        },
+        {
+          title: "Rücksubstitution: x₁",
+          math: "x_1 + 4 \\cdot 1{,}9 = 9 \\quad\\Rightarrow\\quad x_1 = 9 - 7{,}6 = 1{,}4",
+          explanation: "x₂ in die erste Gleichung einsetzen."
+        },
+        {
+          title: "Lösung",
+          math: "x_1 = 1{,}4, \\quad x_2 = 1{,}9",
+          explanation: "Ein Apfel kostet 1,40 €, eine Birne 1,90 €."
+        }
+      ]}
+    />
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Lösungsfälle</h2>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="bg-bg-card rounded-xl p-4 border border-success/30">
+        <h3 class="font-semibold text-success mb-2">Genau eine Lösung</h3>
+        <p class="text-sm text-text-muted"><Formula math="\\det(A) \\neq 0" /></p>
+        <p class="text-sm text-text-muted mt-1">Die Zeilen der Stufenform haben jeweils eine führende 1.</p>
+      </div>
+      <div class="bg-bg-card rounded-xl p-4 border border-accent/30">
+        <h3 class="font-semibold text-accent mb-2">Unendlich viele Lösungen</h3>
+        <p class="text-sm text-text-muted">Es entsteht eine Nullzeile (0 0 ... | 0).</p>
+        <p class="text-sm text-text-muted mt-1">Freie Parameter möglich.</p>
+      </div>
+      <div class="bg-bg-card rounded-xl p-4 border border-error/30">
+        <h3 class="font-semibold text-error mb-2">Keine Lösung</h3>
+        <p class="text-sm text-text-muted">Es entsteht ein Widerspruch: (0 0 ... | k) mit k ≠ 0.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="text-center">
+    <a href={withBase('/ueben/lgs')} class="inline-block bg-accent text-primary-dark px-8 py-3 rounded-xl font-bold text-lg hover:bg-accent/90 transition">
+      Jetzt üben →
+    </a>
+    <div class="mt-4">
+      <a href={withBase('/')} class="text-text-muted hover:text-text transition text-sm">← Zurück zur Übersicht</a>
+    </div>
+  </div>
+</Layout>

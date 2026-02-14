@@ -1,0 +1,136 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Formula from '../../components/Formula.astro';
+import MatrixGrid from '../../components/MatrixGrid';
+import StepByStep from '../../components/StepByStep';
+import { withBase } from '../../lib/paths';
+---
+
+<Layout title="Grundlagen">
+  <nav class="text-sm text-text-muted mb-6">
+    <a href={withBase('/')} class="hover:text-text transition">Themen</a> / <span class="text-text">Grundlagen</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-accent mb-2">📐 Grundlagen der Matrizenrechnung</h1>
+  <p class="text-text-muted mb-8">Was ist eine Matrix? Dimensionen, spezielle Matrizen und Notation.</p>
+
+  <!-- Motivation -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Warum Matrizen?</h2>
+    <p class="text-text-muted mb-4">
+      Matrizen begegnen uns überall: In der Computergrafik werden Bilder als Matrizen aus Pixelwerten gespeichert.
+      Navigation-Apps lösen mit Matrizen kürzeste Wege. In der Wirtschaft beschreiben sie Produktionsmengen
+      und Preise. Im Abitur sind sie ein zentrales Werkzeug der linearen Algebra.
+    </p>
+  </section>
+
+  <!-- Visuell -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-4">Was ist eine Matrix?</h2>
+    <p class="text-text-muted mb-4">
+      Eine Matrix ist eine rechteckige Anordnung von Zahlen in Zeilen und Spalten:
+    </p>
+    <div class="flex justify-center my-6">
+      <MatrixGrid
+        client:load
+        matrix={[[1, 2, 3], [4, 5, 6]]}
+        label="Eine 2×3 Matrix"
+        size="lg"
+      />
+    </div>
+    <p class="text-text-muted text-center">
+      Diese Matrix hat <strong class="text-text">2 Zeilen</strong> und <strong class="text-text">3 Spalten</strong> — wir sagen, sie hat die Dimension <strong class="text-accent">2×3</strong>.
+    </p>
+  </section>
+
+  <!-- Formal -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Mathematische Notation</h2>
+    <p class="text-text-muted mb-4">Eine allgemeine Matrix <Formula math="A" /> mit <Formula math="m" /> Zeilen und <Formula math="n" /> Spalten:</p>
+    <Formula display math="A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\cdots & a_{mn} \\end{pmatrix} \\in \\mathbb{R}^{m \\times n}" />
+    <p class="text-text-muted mt-4">
+      Das Element <Formula math="a_{ij}" /> steht in der <Formula math="i" />-ten Zeile und <Formula math="j" />-ten Spalte.
+    </p>
+  </section>
+
+  <!-- Spezielle Matrizen -->
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-4">Spezielle Matrizen</h2>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-bg-card rounded-xl p-5 border border-primary-light/10">
+        <h3 class="font-semibold text-accent mb-2">Einheitsmatrix</h3>
+        <p class="text-sm text-text-muted mb-3">Einsen auf der Diagonale, sonst Nullen:</p>
+        <div class="flex justify-center">
+          <MatrixGrid client:load matrix={[[1, 0, 0], [0, 1, 0], [0, 0, 1]]} label="I₃" highlight={[[0,0],[1,1],[2,2]]} />
+        </div>
+      </div>
+
+      <div class="bg-bg-card rounded-xl p-5 border border-primary-light/10">
+        <h3 class="font-semibold text-accent mb-2">Nullmatrix</h3>
+        <p class="text-sm text-text-muted mb-3">Alle Einträge sind Null:</p>
+        <div class="flex justify-center">
+          <MatrixGrid client:load matrix={[[0, 0], [0, 0]]} label="O₂" />
+        </div>
+      </div>
+
+      <div class="bg-bg-card rounded-xl p-5 border border-primary-light/10">
+        <h3 class="font-semibold text-accent mb-2">Quadratische Matrix</h3>
+        <p class="text-sm text-text-muted mb-3">Gleich viele Zeilen und Spalten:</p>
+        <div class="flex justify-center">
+          <MatrixGrid client:load matrix={[[3, 1], [7, 2]]} label="2×2" />
+        </div>
+      </div>
+
+      <div class="bg-bg-card rounded-xl p-5 border border-primary-light/10">
+        <h3 class="font-semibold text-accent mb-2">Transponierte Matrix</h3>
+        <p class="text-sm text-text-muted mb-3">Zeilen und Spalten tauschen:</p>
+        <Formula display math="A^T: \\text{Zeilen} \\leftrightarrow \\text{Spalten}" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Schritt für Schritt -->
+  <section class="mb-10">
+    <StepByStep
+      client:load
+      title="Beispiel: Elemente ablesen"
+      steps={[
+        {
+          title: "Matrix gegeben",
+          math: "A = \\begin{pmatrix} 5 & -3 & 7 \\\\ 0 & 4 & -1 \\end{pmatrix}",
+          explanation: "Wir haben eine 2×3 Matrix A."
+        },
+        {
+          title: "Element a₁₂ bestimmen",
+          math: "a_{12} = -3",
+          explanation: "Zeile 1, Spalte 2 → wir finden den Wert -3."
+        },
+        {
+          title: "Element a₂₃ bestimmen",
+          math: "a_{23} = -1",
+          explanation: "Zeile 2, Spalte 3 → wir finden den Wert -1."
+        },
+        {
+          title: "Dimension angeben",
+          math: "A \\in \\mathbb{R}^{2 \\times 3}",
+          explanation: "2 Zeilen, 3 Spalten → Dimension 2×3."
+        }
+      ]}
+    />
+  </section>
+
+  <div class="text-center">
+    <a
+      href={withBase('/ueben/grundlagen')}
+      class="inline-block bg-accent text-primary-dark px-8 py-3 rounded-xl font-bold text-lg hover:bg-accent/90 transition"
+    >
+      Jetzt üben →
+    </a>
+    <div class="mt-4">
+      <a href={withBase('/lektion/addition')} class="text-text-muted hover:text-text transition text-sm">
+        Nächste Lektion: Addition & Subtraktion →
+      </a>
+    </div>
+  </div>
+</Layout>

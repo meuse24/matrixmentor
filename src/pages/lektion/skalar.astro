@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Formula from '../../components/Formula.astro';
+import MatrixGrid from '../../components/MatrixGrid';
+import StepByStep from '../../components/StepByStep';
+import { withBase } from '../../lib/paths';
+---
+
+<Layout title="Skalarmultiplikation">
+  <nav class="text-sm text-text-muted mb-6">
+    <a href={withBase('/')} class="hover:text-text transition">Themen</a> / <span class="text-text">Skalarmultiplikation</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-accent mb-2">✖️ Skalarmultiplikation</h1>
+  <p class="text-text-muted mb-8">Eine Matrix mit einer Zahl (einem Skalar) multiplizieren.</p>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Alltagsbeispiel</h2>
+    <p class="text-text-muted">
+      Ein Rezept für 2 Personen soll für 6 Personen umgerechnet werden — du multiplizierst alle Zutatenmengen mit 3.
+      Genau das macht die Skalarmultiplikation: Jedes Element der Matrix wird mit dem gleichen Faktor multipliziert.
+    </p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-4">Visuell</h2>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <span class="text-3xl font-bold text-accent">3 ·</span>
+      <MatrixGrid client:load matrix={[[1, 2], [3, 4]]} label="A" />
+      <span class="text-2xl text-accent font-bold">=</span>
+      <MatrixGrid client:load matrix={[[3, 6], [9, 12]]} label="3A" />
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Formale Definition</h2>
+    <Formula display math="(\\lambda \\cdot A)_{ij} = \\lambda \\cdot a_{ij}" />
+    <p class="text-text-muted mt-2 text-sm">Jedes Element wird mit dem Skalar <Formula math="\\lambda" /> multipliziert.</p>
+  </section>
+
+  <section class="mb-10">
+    <StepByStep
+      client:load
+      title="Beispiel: Skalar · Matrix"
+      steps={[
+        {
+          title: "Aufgabe",
+          math: "-2 \\cdot \\begin{pmatrix} 4 & -1 \\\\ 0 & 3 \\end{pmatrix}",
+          explanation: "Wir multiplizieren jeden Eintrag mit -2."
+        },
+        {
+          title: "Element (1,1)",
+          math: "-2 \\cdot 4 = -8",
+          explanation: "Erstes Element."
+        },
+        {
+          title: "Element (1,2)",
+          math: "-2 \\cdot (-1) = 2",
+          explanation: "Minus mal Minus ergibt Plus."
+        },
+        {
+          title: "Elemente (2,1) und (2,2)",
+          math: "-2 \\cdot 0 = 0 \\quad\\text{und}\\quad -2 \\cdot 3 = -6",
+          explanation: "Restliche Elemente."
+        },
+        {
+          title: "Ergebnis",
+          math: "-2 \\cdot \\begin{pmatrix} 4 & -1 \\\\ 0 & 3 \\end{pmatrix} = \\begin{pmatrix} -8 & 2 \\\\ 0 & -6 \\end{pmatrix}",
+          explanation: "Die fertige Matrix."
+        }
+      ]}
+    />
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Rechengesetze</h2>
+    <div class="space-y-3">
+      <div class="bg-bg-card rounded-lg p-4 border border-primary-light/10">
+        <p class="text-sm"><strong class="text-accent">Distributiv (Skalar):</strong> <Formula math="\\lambda(A + B) = \\lambda A + \\lambda B" /></p>
+      </div>
+      <div class="bg-bg-card rounded-lg p-4 border border-primary-light/10">
+        <p class="text-sm"><strong class="text-accent">Distributiv (Matrix):</strong> <Formula math="(\\lambda + \\mu)A = \\lambda A + \\mu A" /></p>
+      </div>
+      <div class="bg-bg-card rounded-lg p-4 border border-primary-light/10">
+        <p class="text-sm"><strong class="text-accent">Assoziativ:</strong> <Formula math="\\lambda(\\mu A) = (\\lambda \\mu) A" /></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="text-center">
+    <a href={withBase('/ueben/skalar')} class="inline-block bg-accent text-primary-dark px-8 py-3 rounded-xl font-bold text-lg hover:bg-accent/90 transition">
+      Jetzt üben →
+    </a>
+    <div class="mt-4">
+      <a href={withBase('/lektion/multiplikation')} class="text-text-muted hover:text-text transition text-sm">Nächste Lektion: Matrixmultiplikation →</a>
+    </div>
+  </div>
+</Layout>

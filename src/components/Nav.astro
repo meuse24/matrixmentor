@@ -1,0 +1,162 @@
+---
+import { topics } from '../lib/topics';
+import { stripBase, withBase } from '../lib/paths';
+
+const baseTopics = topics.slice(0, 4);
+const advancedTopics = topics.slice(4);
+
+function normalizePath(path: string): string {
+  return path !== '/' && path.endsWith('/') ? path.slice(0, -1) : path;
+}
+
+const currentPath = normalizePath(stripBase(Astro.url.pathname));
+
+function isActive(href: string): boolean {
+  const normalizedHref = normalizePath(href);
+  if (normalizedHref === '/') return currentPath === '/';
+  return currentPath === normalizedHref || currentPath.startsWith(`${normalizedHref}/`);
+}
+
+function isTopicActive(topic: (typeof topics)[number]): boolean {
+  return isActive(topic.href) || isActive(topic.exerciseHref);
+}
+---
+
+<nav class="bg-primary-dark/90 backdrop-blur-sm border-b border-primary-light/20 sticky top-0 z-50 shadow-lg shadow-black/10">
+  <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="flex items-center justify-between gap-3">
+      <a href={withBase('/')} class="flex items-center gap-2 text-accent font-bold text-xl hover:text-accent/80 transition whitespace-nowrap">
+        <svg viewBox="0 0 32 32" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="4" fill="currentColor" />
+          <text x="16" y="23" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#1e3a5f">M</text>
+        </svg>
+        MatrixMentor
+      </a>
+
+      <div class="hidden sm:flex items-center gap-2 text-sm">
+        <a href={withBase('/')} class:list={['px-3 py-1.5 rounded-lg transition', isActive('/') ? 'bg-accent/15 text-accent' : 'text-text-muted hover:text-text hover:bg-primary/40']}>
+          Start
+        </a>
+        <a href={withBase('/ueberpruefung/w2')} class:list={['px-3 py-1.5 rounded-lg transition', isActive('/ueberpruefung/w2') ? 'bg-accent/15 text-accent' : 'text-text-muted hover:text-text hover:bg-primary/40']}>
+          W2-Check
+        </a>
+        <a href={withBase('/hintergrund')} class:list={['px-3 py-1.5 rounded-lg transition', isActive('/hintergrund') ? 'bg-accent/15 text-accent' : 'text-text-muted hover:text-text hover:bg-primary/40']}>
+          Quellen
+        </a>
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden text-text-muted hover:text-text p-2 rounded-lg hover:bg-primary/40 transition"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Menü öffnen"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="hidden md:grid md:grid-cols-2 gap-3 pt-4 mt-4 border-t border-primary-light/20">
+      <section class="bg-bg-card/70 border border-primary-light/15 rounded-xl p-3">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs uppercase tracking-wide text-text-muted">Lernpfad: Basis</h2>
+          <span class="text-[11px] text-text-muted">Schritt 1-4</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2">
+          {baseTopics.map((topic) => (
+            <div class:list={['rounded-lg border transition', isTopicActive(topic) ? 'border-accent/50 bg-accent/5' : 'border-primary-light/20 bg-primary/25']}>
+              <a href={withBase(topic.href)} class="flex items-center gap-2 px-3 pt-2 pb-1 text-sm text-text hover:text-accent transition">
+                <span>{topic.icon}</span>
+                <span class="truncate">{topic.title}</span>
+              </a>
+              <a href={withBase(topic.exerciseHref)} class="block px-3 pb-2 text-xs text-accent hover:text-accent/80 transition">
+                Übung öffnen
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="bg-bg-card/70 border border-primary-light/15 rounded-xl p-3">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs uppercase tracking-wide text-text-muted">Lernpfad: Vertiefung</h2>
+          <span class="text-[11px] text-text-muted">Schritt 5-8</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2">
+          {advancedTopics.map((topic) => (
+            <div class:list={['rounded-lg border transition', isTopicActive(topic) ? 'border-accent/50 bg-accent/5' : 'border-primary-light/20 bg-primary/25']}>
+              <a href={withBase(topic.href)} class="flex items-center gap-2 px-3 pt-2 pb-1 text-sm text-text hover:text-accent transition">
+                <span>{topic.icon}</span>
+                <span class="truncate">{topic.title}</span>
+              </a>
+              <a href={withBase(topic.exerciseHref)} class="block px-3 pb-2 text-xs text-accent hover:text-accent/80 transition">
+                Übung öffnen
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden md:hidden border-t border-primary-light/20">
+    <div class="max-w-screen-2xl mx-auto px-4 py-4 space-y-5">
+      <section>
+        <h2 class="text-xs uppercase tracking-wide text-text-muted mb-2">Schnellzugriff</h2>
+        <div class="grid grid-cols-3 gap-2">
+          <a href={withBase('/')} class:list={['text-center text-sm px-2 py-2 rounded-lg transition', isActive('/') ? 'bg-accent/15 text-accent' : 'bg-primary/30 text-text-muted hover:text-text']}>Start</a>
+          <a href={withBase('/ueberpruefung/w2')} class:list={['text-center text-sm px-2 py-2 rounded-lg transition', isActive('/ueberpruefung/w2') ? 'bg-accent/15 text-accent' : 'bg-primary/30 text-text-muted hover:text-text']}>W2-Check</a>
+          <a href={withBase('/hintergrund')} class:list={['text-center text-sm px-2 py-2 rounded-lg transition', isActive('/hintergrund') ? 'bg-accent/15 text-accent' : 'bg-primary/30 text-text-muted hover:text-text']}>Quellen</a>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="text-xs uppercase tracking-wide text-text-muted mb-2">Lernpfad</h2>
+        <div class="space-y-2">
+          {topics.map((topic) => (
+            <div class:list={['rounded-lg border px-3 py-2', isTopicActive(topic) ? 'border-accent/50 bg-accent/5' : 'border-primary-light/20 bg-primary/25']}>
+              <a href={withBase(topic.href)} class="flex items-center gap-2 text-text hover:text-accent transition">
+                <span>{topic.icon}</span>
+                <span class="text-sm">{topic.title}</span>
+              </a>
+              <a href={withBase(topic.exerciseHref)} class="mt-1 inline-block text-xs text-accent hover:text-accent/80 transition">
+                Zur Übung
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  const closeMenu = () => {
+    menu?.classList.add('hidden');
+    btn?.setAttribute('aria-expanded', 'false');
+  };
+
+  btn?.addEventListener('click', () => {
+    const isHidden = menu?.classList.toggle('hidden');
+    btn?.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) closeMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (!menu?.contains(target) && !btn?.contains(target)) closeMenu();
+  });
+</script>

@@ -1,0 +1,94 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Formula from '../../components/Formula.astro';
+import MatrixGrid from '../../components/MatrixGrid';
+import StepByStep from '../../components/StepByStep';
+import { withBase } from '../../lib/paths';
+---
+
+<Layout title="Inverse Matrix">
+  <nav class="text-sm text-text-muted mb-6">
+    <a href={withBase('/')} class="hover:text-text transition">Themen</a> / <span class="text-text">Inverse Matrix</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-accent mb-2">🔄 Inverse Matrix</h1>
+  <p class="text-text-muted mb-8">Die inverse Matrix berechnen — das „Teilen" bei Matrizen.</p>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Wofür braucht man die Inverse?</h2>
+    <p class="text-text-muted">
+      Bei normalen Zahlen ist die Inverse von <Formula math="a" /> einfach <Formula math="\\frac{1}{a}" /> — damit kann man „durch <Formula math="a" /> teilen".
+      Bei Matrizen gibt es keine Division, aber die inverse Matrix <Formula math="A^{-1}" /> erfüllt die gleiche Aufgabe:
+    </p>
+    <Formula display math="A \\cdot A^{-1} = A^{-1} \\cdot A = I" />
+    <p class="text-text-muted text-center text-sm">(wobei <Formula math="I" /> die Einheitsmatrix ist)</p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-4">Visuell</h2>
+    <div class="flex flex-wrap items-center justify-center gap-4">
+      <MatrixGrid client:load matrix={[[2, 1], [5, 3]]} label="A" />
+      <span class="text-2xl text-accent font-bold">·</span>
+      <MatrixGrid client:load matrix={[[3, -1], [-5, 2]]} label="A⁻¹" />
+      <span class="text-2xl text-accent font-bold">=</span>
+      <MatrixGrid client:load matrix={[[1, 0], [0, 1]]} label="I" highlight={[[0,0],[1,1]]} />
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Formel für 2×2</h2>
+    <Formula display math="A^{-1} = \\frac{1}{\\det(A)} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}" />
+    <p class="text-text-muted text-sm mt-2">
+      für <Formula math="A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}" />
+    </p>
+    <div class="bg-bg-card rounded-xl p-4 border border-error/30 mt-4">
+      <p class="text-sm text-error font-semibold mb-1">⚠️ Existenzbedingung:</p>
+      <p class="text-sm text-text-muted">
+        Die Inverse existiert nur, wenn <Formula math="\\det(A) \\neq 0" /> ist!
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <StepByStep
+      client:load
+      title="Beispiel: Inverse einer 2×2 Matrix"
+      steps={[
+        {
+          title: "Matrix gegeben",
+          math: "A = \\begin{pmatrix} 4 & 7 \\\\ 2 & 6 \\end{pmatrix}",
+          explanation: "Wir berechnen A⁻¹."
+        },
+        {
+          title: "Determinante berechnen",
+          math: "\\det(A) = 4 \\cdot 6 - 7 \\cdot 2 = 24 - 14 = 10",
+          explanation: "Die Determinante ist 10 ≠ 0, also existiert die Inverse."
+        },
+        {
+          title: "Formel anwenden",
+          math: "A^{-1} = \\frac{1}{10} \\begin{pmatrix} 6 & -7 \\\\ -2 & 4 \\end{pmatrix}",
+          explanation: "d und a tauschen, b und c bekommen ein Minus."
+        },
+        {
+          title: "Ergebnis",
+          math: "A^{-1} = \\begin{pmatrix} 0{,}6 & -0{,}7 \\\\ -0{,}2 & 0{,}4 \\end{pmatrix}",
+          explanation: "Jeden Eintrag durch 10 teilen."
+        },
+        {
+          title: "Probe",
+          math: "A \\cdot A^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} \\checkmark",
+          explanation: "Das Produkt ergibt die Einheitsmatrix."
+        }
+      ]}
+    />
+  </section>
+
+  <div class="text-center">
+    <a href={withBase('/ueben/inverse')} class="inline-block bg-accent text-primary-dark px-8 py-3 rounded-xl font-bold text-lg hover:bg-accent/90 transition">
+      Jetzt üben →
+    </a>
+    <div class="mt-4">
+      <a href={withBase('/lektion/lgs')} class="text-text-muted hover:text-text transition text-sm">Nächste Lektion: Lineare Gleichungssysteme →</a>
+    </div>
+  </div>
+</Layout>

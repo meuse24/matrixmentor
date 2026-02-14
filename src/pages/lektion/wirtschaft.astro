@@ -1,0 +1,116 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Formula from '../../components/Formula.astro';
+import MatrixGrid from '../../components/MatrixGrid';
+import StepByStep from '../../components/StepByStep';
+import { withBase } from '../../lib/paths';
+---
+
+<Layout title="Wirtschaftliche Modellierung (W2)">
+  <nav class="text-sm text-text-muted mb-6">
+    <a href={withBase('/')} class="hover:text-text transition">Themen</a> / <span class="text-text">Wirtschaftliche Modellierung (W2)</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-accent mb-2">🏭 Wirtschaftliche Matrixmodellierung (HAK W2)</h1>
+  <p class="text-text-muted mb-8">
+    Matrizen in betriebswirtschaftlichen Kontexten: Stücklisten, Bedarf, Verflechtungen und Interpretation von Ergebnissen.
+  </p>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Warum ist das für Digital Business wichtig?</h2>
+    <p class="text-text-muted">
+      Im HAK-Zweig Digital Business werden Entscheidungsprobleme oft als Datenmodell formuliert. Matrizen helfen, Abhängigkeiten
+      zwischen Produkten, Komponenten und Ressourcen kompakt zu beschreiben. Das ist direkt relevant für Einkauf, Planung,
+      Reporting und Prozessautomatisierung.
+    </p>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Modellidee: Bedarf mit Stücklistenmatrix</h2>
+    <p class="text-text-muted mb-4">
+      Die Matrix <Formula math="B" /> enthält den Komponentenbedarf pro Produkt. Der Nachfragevektor <Formula math="q" />
+      enthält die geplanten Produktionsmengen. Der Gesamtbedarf ergibt sich durch
+      <Formula math="d = B \\cdot q" />.
+    </p>
+    <Formula display math="B \\in \\mathbb{R}^{m \\times n},\\; q \\in \\mathbb{R}^{n \\times 1} \\Rightarrow d = Bq \\in \\mathbb{R}^{m \\times 1}" />
+    <div class="grid md:grid-cols-3 gap-4 mt-4">
+      <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10 text-center">
+        <p class="text-xs text-text-muted mb-2">Stückliste B</p>
+        <MatrixGrid client:load matrix={[[2, 1], [1, 3], [0, 2]]} label="3×2" size="sm" />
+      </div>
+      <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10 text-center">
+        <p class="text-xs text-text-muted mb-2">Plan q</p>
+        <MatrixGrid client:load matrix={[[40], [30]]} label="2×1" size="sm" />
+      </div>
+      <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10 text-center">
+        <p class="text-xs text-text-muted mb-2">Bedarf d = Bq</p>
+        <MatrixGrid client:load matrix={[[110], [130], [60]]} label="3×1" size="sm" />
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <StepByStep
+      client:load
+      title="Beispiel: Bedarf berechnen und deuten"
+      steps={[
+        {
+          title: "Gegebenes Modell",
+          math: "B = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\\\ 0 & 2 \\end{pmatrix},\\quad q = \\begin{pmatrix} 40 \\\\ 30 \\end{pmatrix}",
+          explanation: "Zwei Produkte und drei Komponenten."
+        },
+        {
+          title: "Multiplikation ansetzen",
+          math: "d = Bq = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\\\ 0 & 2 \\end{pmatrix}\\begin{pmatrix} 40 \\\\ 30 \\end{pmatrix}",
+          explanation: "Zeile-mal-Spalte liefert je Komponente den Gesamtbedarf."
+        },
+        {
+          title: "Einträge berechnen",
+          math: "d_1 = 2\\cdot40 + 1\\cdot30 = 110,\\; d_2 = 1\\cdot40 + 3\\cdot30 = 130,\\; d_3 = 0\\cdot40 + 2\\cdot30 = 60",
+          explanation: "Jeder Eintrag ist die Summe aller Produktbeiträge."
+        },
+        {
+          title: "Interpretation",
+          math: "d = \\begin{pmatrix} 110 \\\\ 130 \\\\ 60 \\end{pmatrix}",
+          explanation: "Für den Produktionsplan werden 110, 130 und 60 Einheiten der drei Komponenten benötigt."
+        }
+      ]}
+    />
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">W2-Handlungsdimensionen im Thema</h2>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10">
+        <h3 class="font-semibold text-accent mb-1">Modellieren & Transferieren</h3>
+        <p class="text-sm text-text-muted">Realsituation in Matrixform bringen und passende Größen definieren.</p>
+      </div>
+      <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10">
+        <h3 class="font-semibold text-accent mb-1">Operieren & Technologie</h3>
+        <p class="text-sm text-text-muted">Matrixoperationen korrekt und ggf. technologieunterstützt durchführen.</p>
+      </div>
+      <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10">
+        <h3 class="font-semibold text-accent mb-1">Interpretieren & Dokumentieren</h3>
+        <p class="text-sm text-text-muted">Ergebnisse in wirtschaftlicher Sprache deuten und nachvollziehbar darstellen.</p>
+      </div>
+      <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10">
+        <h3 class="font-semibold text-accent mb-1">Argumentieren & Kommunizieren</h3>
+        <p class="text-sm text-text-muted">Annahmen und Modellgrenzen fachlich begründen.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="text-center">
+    <a href={withBase('/ueben/wirtschaft')} class="inline-block bg-accent text-primary-dark px-8 py-3 rounded-xl font-bold text-lg hover:bg-accent/90 transition">
+      Jetzt W2-Aufgaben üben →
+    </a>
+    <div class="mt-4 space-y-2">
+      <a href={withBase('/ueberpruefung/w2')} class="block text-text-muted hover:text-text transition text-sm">
+        Zur Kompetenzüberprüfung (W2) →
+      </a>
+      <a href={withBase('/lektion/determinante')} class="block text-text-muted hover:text-text transition text-sm">
+        Nächste Lektion: Determinanten →
+      </a>
+    </div>
+  </div>
+</Layout>

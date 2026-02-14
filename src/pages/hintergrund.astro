@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { curriculumMap, backgroundSources } from '../lib/curriculum-map';
+import { withBase } from '../lib/paths';
+---
+
+<Layout title="Quellen & Hintergrund">
+  <nav class="text-sm text-text-muted mb-6">
+    <a href={withBase('/')} class="hover:text-text transition">Themen</a> / <span class="text-text">Quellen & Hintergrund</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold text-accent mb-2">📚 Quellen & Hintergrund</h1>
+  <p class="text-text-muted mb-8">
+    Diese Seite dokumentiert den Lehrplanbezug für HAK Digital Business (W2) und die verwendeten Referenzen.
+  </p>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Lehrplanbezug (HAK Digital Business)</h2>
+    <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10">
+      <p class="text-sm text-text-muted">
+        Fokus der Erweiterung: Matrixrechnung als Modellierungswerkzeug für wirtschaftliche Fragestellungen, inklusive
+        technologieunterstütztem Rechnen und fachlicher Interpretation.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Curriculum-Mapping</h2>
+    <div class="overflow-x-auto bg-bg-card rounded-xl border border-primary-light/10">
+      <table class="w-full text-sm">
+        <thead class="bg-primary/40">
+          <tr class="text-left">
+            <th class="p-3 text-text">Bereich</th>
+            <th class="p-3 text-text">Lehrplanbezug</th>
+            <th class="p-3 text-text">Handlungsdimension</th>
+            <th class="p-3 text-text">Umsetzung</th>
+            <th class="p-3 text-text">Überprüfung</th>
+          </tr>
+        </thead>
+        <tbody>
+          {curriculumMap.map((row) => (
+            <tr class="border-t border-primary-light/10">
+              <td class="p-3 text-accent font-medium">{row.bereich}</td>
+              <td class="p-3 text-text-muted">{row.lehrplanBezug}</td>
+              <td class="p-3 text-text-muted">{row.handlungsdimension}</td>
+              <td class="p-3 text-text-muted">{row.umsetzungImTool}</td>
+              <td class="p-3 text-text-muted">{row.pruefungsformat}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="text-xl font-semibold text-text mb-3">Quellen</h2>
+    <div class="space-y-3">
+      {backgroundSources.map((source) => (
+        <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10">
+          <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-accent hover:text-accent/80 transition font-medium">
+            {source.title}
+          </a>
+          <p class="text-sm text-text-muted mt-1">{source.note}</p>
+        </div>
+      ))}
+    </div>
+    <p class="text-xs text-text-muted mt-4">Abgerufen und aufbereitet am 14. Februar 2026.</p>
+  </section>
+
+  <section>
+    <h2 class="text-xl font-semibold text-text mb-3">Hinweis zur Nutzung</h2>
+    <div class="bg-bg-card rounded-xl p-4 border border-primary-light/10">
+      <p class="text-sm text-text-muted">
+        Diese Lernplattform ist prüfungsorientiert aufgebaut, ersetzt aber nicht die schulinterne Jahresplanung oder individuelle Vorgaben der Lehrkraft.
+      </p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LektionCard from '../components/LektionCard.astro';
+import ProgressBar from '../components/ProgressBar';
+import { topics } from '../lib/topics';
+import { withBase } from '../lib/paths';
+---
+
+<Layout title="Startseite">
+  <section class="grid lg:grid-cols-[1.5fr_1fr] gap-6 mb-8">
+    <div class="bg-bg-card border border-primary-light/15 rounded-2xl p-6 lg:p-8">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">
+        <span class="text-accent">Matrix</span><span class="text-text">Mentor</span>
+      </h1>
+      <p class="text-text-muted text-lg max-w-3xl">
+        Matrizenrechnung interaktiv lernen — mit Schritt-für-Schritt-Erklärungen, Animationen und Übungsaufgaben.
+        Der Lernpfad ist auf HAK Digital Business (W2) und Matura-Kompetenzen ausgerichtet.
+      </p>
+    </div>
+
+    <div class="bg-bg-card border border-primary-light/15 rounded-2xl p-6">
+      <h2 class="text-sm uppercase tracking-wide text-text-muted mb-3">Schneller Einstieg</h2>
+      <div class="space-y-2">
+        <a href={withBase('/ueberpruefung/w2')} class="block bg-primary/35 hover:bg-primary/45 border border-primary-light/20 rounded-lg px-4 py-3 transition">
+          <p class="text-accent font-semibold">W2-Kompetenzüberprüfung</p>
+          <p class="text-xs text-text-muted mt-1">8 Aufgaben mit Auswertung je Handlungsdimension.</p>
+        </a>
+        <a href={withBase('/hintergrund')} class="block bg-primary/35 hover:bg-primary/45 border border-primary-light/20 rounded-lg px-4 py-3 transition">
+          <p class="text-accent font-semibold">Quellen & Hintergrund</p>
+          <p class="text-xs text-text-muted mt-1">Lehrplanbezug und Referenzen transparent dokumentiert.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ProgressBar client:load />
+
+  <section class="mt-8">
+    <div class="flex items-end justify-between gap-4 mb-4">
+      <div>
+        <h2 class="text-2xl font-semibold text-text">Lernpfad</h2>
+        <p class="text-sm text-text-muted">Alle Themen geordnet nach Aufbau und Schwierigkeit.</p>
+      </div>
+      <a href={withBase('/hintergrund')} class="text-sm text-accent hover:text-accent/80 transition whitespace-nowrap">
+        Lehrplan-Mapping ansehen →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 items-stretch">
+      {topics.map((topic, i) => (
+        <LektionCard
+          id={topic.id}
+          title={topic.title}
+          description={topic.description}
+          difficulty={topic.difficulty}
+          icon={topic.icon}
+          href={topic.href}
+          exerciseHref={topic.exerciseHref}
+          index={i}
+        />
+      ))}
+    </div>
+  </section>
+
+  <div class="mt-12 text-center text-text-muted text-sm">
+    <p>Wähle ein Thema aus und starte mit dem Lernen!</p>
+  </div>
+
+  <script is:inline>
+    const STORAGE_KEY = 'matrixmentor-progress';
+
+    function updateTopicProgressBars() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const progress = raw ? JSON.parse(raw) : {};
+
+        document.querySelectorAll('[data-topic-progress]').forEach((bar) => {
+          const topicId = bar.getAttribute('data-topic-progress');
+          const topicProgress = topicId ? progress?.[topicId] : null;
+          const pct = topicProgress && topicProgress.total > 0
+            ? Math.round((topicProgress.correct / topicProgress.total) * 100)
+            : 0;
+
+          const fill = bar.querySelector('[data-topic-progress-fill]');
+          if (fill instanceof HTMLElement) {
+            fill.style.width = `${pct}%`;
+          }
+          bar.setAttribute('aria-label', `Fortschritt ${pct}%`);
+        });
+      } catch {
+        // Ignore malformed localStorage content.
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', updateTopicProgressBars);
+    } else {
+      updateTopicProgressBars();
+    }
+  </script>
+</Layout>

@@ -1,0 +1,16 @@
+---
+import katex from 'katex';
+
+interface Props {
+  math: string;
+  display?: boolean;
+}
+
+const { math, display = false } = Astro.props;
+const html = katex.renderToString(math, {
+  displayMode: display,
+  throwOnError: false,
+});
+---
+
+<span set:html={html} class:list={[display && 'block text-center my-4']} />

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --color-primary: #1e3a5f;
+  --color-primary-light: #2a5a8f;
+  --color-primary-dark: #152a45;
+  --color-accent: #f4d03f;
+  --color-success: #2ecc71;
+  --color-error: #e74c3c;
+  --color-bg: #0f1729;
+  --color-bg-card: #1a2744;
+  --color-bg-card-hover: #223558;
+  --color-text: #e2e8f0;
+  --color-text-muted: #94a3b8;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.katex { font-size: 1.1em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.5rem 0; }
+
+.matrix-bracket {
+  font-size: 2em;
+  font-weight: 100;
+  line-height: 1;
+}
